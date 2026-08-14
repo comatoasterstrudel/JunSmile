@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://cjkjxbbq4606f"]
+
+[ext_resource type="PackedScene" uid="uid://b1ym8nf7eqy0q" path="res://smile_yellow_ball.glb" id="1_4flbx"]
+[ext_resource type="Script" uid="uid://b66xuup4ac322" path="res://player.gd" id="1_onrkg"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_ywxc3"]
+radius = 0.865
+
+[node name="Player" type="CharacterBody3D" unique_id=1934974622]
+script = ExtResource("1_onrkg")
+
+[node name="Pivot" type="Node3D" parent="." unique_id=1576729523]
+
+[node name="Character" parent="Pivot" unique_id=1219246254 instance=ExtResource("1_4flbx")]
+transform = Transform3D(0.9992373, 0.039049193, 0, -0.039049193, 0.9992373, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1348484333]
+shape = SubResource("SphereShape3D_ywxc3")

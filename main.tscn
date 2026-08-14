@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://c244104knuyhe"]
+
+[ext_resource type="Texture2D" uid="uid://s3uqm41p2klg" path="res://grass.jpg" id="1_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://cjkjxbbq4606f" path="res://player.tscn" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://bbwuy0qcxksen" path="res://sun.glb" id="3_h2yge"]
+[ext_resource type="Texture2D" uid="uid://8l7hj25k2cgj" path="res://360_F_251501776_2vf3tqvSrw7cmX3qgWkJ03HsaatfljHd.jpg" id="4_1bvp3"]
+[ext_resource type="Shader" uid="uid://dlaxyelq7pwgq" path="res://sky.tres" id="4_lquwl"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ynfqq"]
+size = Vector3(60, 2, 60)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_h2yge"]
+albedo_texture = ExtResource("1_0xm2m")
+
+[sub_resource type="BoxMesh" id="BoxMesh_ynfqq"]
+material = SubResource("StandardMaterial3D_h2yge")
+size = Vector3(60, 2, 60)
+
+[sub_resource type="QuadMesh" id="QuadMesh_ywxc3"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_y13mo"]
+shader = ExtResource("4_lquwl")
+shader_parameter/Texture2DParameter = ExtResource("4_1bvp3")
+
+[sub_resource type="Sky" id="Sky_a3syu"]
+sky_material = SubResource("ShaderMaterial_y13mo")
+
+[sub_resource type="Environment" id="Environment_yytfw"]
+background_mode = 2
+sky = SubResource("Sky_a3syu")
+
+[node name="Main" type="Node" unique_id=65531586]
+
+[node name="Ground" type="StaticBody3D" parent="." unique_id=26023105]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground" unique_id=123784811]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0047295913, 0, 0)
+shape = SubResource("BoxShape3D_ynfqq")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground" unique_id=661322864]
+transform = Transform3D(-0.1935893, 0, 0.9810828, 0, 1, 0, -0.9810828, 0, -0.1935893, 0.0044013634, -4.515085, 0)
+mesh = SubResource("BoxMesh_ynfqq")
+
+[node name="Player" parent="." unique_id=1934974622 instance=ExtResource("1_ig7tw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.5258346, 0)
+
+[node name="Sun" type="MeshInstance3D" parent="." unique_id=286822786]
+transform = Transform3D(0.2, 0, 0, 0, 0.051763814, -0.19318517, 0, 0.19318517, 0.051763814, 0, 18.634518, 43.012585)
+mesh = SubResource("QuadMesh_ywxc3")
+
+[node name="Sun" parent="Sun" unique_id=354670190 instance=ExtResource("3_h2yge")]
+
+[node name="CameraPivot" type="Marker3D" parent="." unique_id=1008403485]
+transform = Transform3D(0.9916614, 0, 0.12887003, -0.12831424, -0.0927749, 0.9873846, 0.011955906, -0.9956871, -0.092001304, 0, 10.776651, 1.5355034)
+
+[node name="Camera3D" type="Camera3D" parent="CameraPivot" unique_id=984374400]
+transform = Transform3D(-0.6801259, 0.02951882, -0.73250073, -0.7287525, -0.13582149, 0.67117226, -0.07967712, 0.99029344, 0.11388764, -14.577705, 2.5093067, -10.499141)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="CameraPivot" unique_id=968699571]
+transform = Transform3D(1, -5.122274e-09, 1.1961674e-08, 5.5879354e-09, 1, -2.6077032e-08, -3.0267984e-09, 2.2351742e-08, 0.99999994, 0.3232156, -43.303066, 9.978372)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=287174721]
+environment = SubResource("Environment_yytfw")
